@@ -20,11 +20,11 @@ public class UrlController {
 	public ResponseEntity<Void> redirectToOriginalUrl(
 			@PathVariable String shortCode
 	) {
-		return urlService.getOriginalUrl(shortCode)
-				.map(originalUrl -> ResponseEntity
-						.status(HttpStatus.FOUND)
-						.location(URI.create(originalUrl))
-						.<Void>build())
-				.orElseGet(() -> ResponseEntity.notFound().build());
+		String originalUrl = urlService.getOriginalUrl(shortCode);
+
+		return ResponseEntity
+				.status(HttpStatus.FOUND)
+				.location(URI.create(originalUrl))
+				.build();
 	}
 }

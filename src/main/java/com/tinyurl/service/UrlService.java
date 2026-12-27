@@ -1,6 +1,7 @@
 package com.tinyurl.service;
 
 import com.tinyurl.entity.Url;
+import com.tinyurl.exception.ShortUrlNotFoundException;
 import com.tinyurl.repository.UrlRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -51,9 +52,12 @@ public class UrlService {
 		return shortCode.toString();
 	}
 
-	public Optional<String> getOriginalUrl(String shortCode) {
+	public String getOriginalUrl(String shortCode) {
 
 		return urlRepository.findByShortCode(shortCode)
-				.map(url -> url.getOriginalUrl());
+				.map(url -> url.getOriginalUrl())
+				.orElseThrow(() -> new ShortUrlNotFoundException(
+						"Short URL not found: " + shortCode
+				));
 	}
 }
