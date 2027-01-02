@@ -16,7 +16,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @WebMvcTest
 @Import(GlobalExceptionHandler.class)
-public class UrlControllerTest {
+public class UrlRedirectControllerTest {
 
 	@Autowired
 	private MockMvc mockMvc;
