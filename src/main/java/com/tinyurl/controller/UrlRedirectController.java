@@ -12,7 +12,7 @@ import java.net.URI;
 
 @RestController
 @RequiredArgsConstructor
-public class UrlController {
+public class UrlRedirectController {
 
 	private final UrlService urlService;
 
